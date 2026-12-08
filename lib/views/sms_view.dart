@@ -13,7 +13,10 @@ class SmsView extends GetView<SmsController> {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
-        title: const Text('Messages', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text(
+          'Messages',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 0,
@@ -22,21 +25,25 @@ class SmsView extends GetView<SmsController> {
             onPressed: () => Get.to(() => const BkashCashInView()),
             icon: const Icon(Icons.account_balance_wallet, size: 18),
             label: const Text('bKash'),
-            style: TextButton.styleFrom(foregroundColor: const Color(0xFFE2136E)),
+            style: TextButton.styleFrom(
+              foregroundColor: const Color(0xFFE2136E),
+            ),
           ),
-          Obx(() => controller.isLoading.value
-              ? const Padding(
-                  padding: EdgeInsets.all(16),
-                  child: SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
+          Obx(
+            () => controller.isLoading.value
+                ? const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  )
+                : IconButton(
+                    icon: const Icon(Icons.refresh),
+                    onPressed: controller.loadMessages,
                   ),
-                )
-              : IconButton(
-                  icon: const Icon(Icons.refresh),
-                  onPressed: controller.loadMessages,
-                )),
+          ),
         ],
       ),
       body: Obx(() {
@@ -45,7 +52,9 @@ class SmsView extends GetView<SmsController> {
         }
 
         if (!controller.hasPermission.value) {
-          return _PermissionDeniedView(onRetry: controller.requestPermissionsAndLoad);
+          return _PermissionDeniedView(
+            onRetry: controller.requestPermissionsAndLoad,
+          );
         }
 
         if (controller.error.value.isNotEmpty) {
@@ -74,9 +83,16 @@ class SmsView extends GetView<SmsController> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.inbox, size: 64, color: Colors.grey),
+                Image(
+                  image: AssetImage("assets/chat.png"),
+                  width: 50,
+                  height: 50,
+                ),
                 SizedBox(height: 16),
-                Text('No messages found', style: TextStyle(color: Colors.grey, fontSize: 16)),
+                Text(
+                  'No messages found',
+                  style: TextStyle(color: Colors.grey, fontSize: 16),
+                ),
               ],
             ),
           );
@@ -92,7 +108,6 @@ class SmsView extends GetView<SmsController> {
               address: address,
               messages: msgs,
               onTap: () {
-              
                 Get.to(() => SmsConversationView(address: address));
               },
             );
@@ -134,7 +149,10 @@ class _PermissionDeniedView extends StatelessWidget {
               icon: const Icon(Icons.security),
               label: const Text('Grant Permission'),
               style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 14,
+                ),
               ),
             ),
           ],
@@ -169,7 +187,11 @@ class _ConversationCard extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 4, offset: const Offset(0, 2)),
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
         ],
       ),
       child: ListTile(
@@ -179,7 +201,10 @@ class _ConversationCard extends StatelessWidget {
           backgroundColor: Theme.of(context).colorScheme.primary,
           child: Text(
             address[0].toUpperCase(),
-            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
         title: Text(
@@ -214,10 +239,11 @@ class _ConversationCard extends StatelessWidget {
 
   String _formatDate(DateTime date) {
     final now = DateTime.now();
-    if (date.year == now.year && date.month == now.month && date.day == now.day) {
+    if (date.year == now.year &&
+        date.month == now.month &&
+        date.day == now.day) {
       return '${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
     }
     return '${date.day}/${date.month}/${date.year % 100}';
   }
 }
-
